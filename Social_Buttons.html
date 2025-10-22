@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Social Buttons</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      background-color: #F4F754;
+    }
+
+    .icon-button {
+      display: flex;
+      gap: 120px;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 90vh;
+    }
+
+    .icon-button button {
+      width: 75px;
+      height: 75px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 30px;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.2s, opacity 0.2s;
+      animation: jump 0.4s ease-in-out paused;
+    }
+
+    .icon-button button:hover {
+      opacity: 0.8;
+    }
+
+    .Facebook {
+      background-color: #1877f2;
+    }
+
+    .Tiktok {
+      background-color: #010101;
+    }
+
+    .Twitter {
+      background-color: #000000;
+    }
+
+    /* Twitter X Black */
+
+    @keyframes jump {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-80px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="icon-button">
+    <button class="Facebook"><i class="fa-brands fa-facebook-f"></i></button>
+    <button class="Tiktok"><i class="fa-brands fa-tiktok"></i></button>
+    <button class="Twitter"><i class="fa-brands fa-x-twitter"></i></button>
+  </div>
+
+</body>
+<script>
+  const buttons = document.querySelectorAll(".icon-button button");
+
+  buttons.forEach(button => {
+    button.addEventListener("mousedown", () => {
+      button.style.animation = "none";
+      button.offsetHeight;
+      button.style.animation = "jump 0.5s ease-in-out";
+    });
+  });
+</script>
+
+</html>
